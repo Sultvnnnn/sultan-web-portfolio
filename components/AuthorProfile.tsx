@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Plus, X } from "lucide-react";
 import {
   Tooltip,
@@ -18,13 +19,15 @@ export default function AuthorProfile() {
       <TooltipProvider>
         <Tooltip>
           <TooltipTrigger
-            className="w-10 h-10 md:w-12 md:h-12 rounded-full overflow-hidden bg-blue-600 flex items-center justify-center shrink-0 shadow-sm cursor-pointer hover:ring-2 hover:ring-blue-400 hover:scale-105 transition-all duration-200 border-none focus:outline-none"
+            className="w-10 h-10 md:w-12 md:h-12 rounded-full overflow-hidden bg-blue-600 flex items-center justify-center shrink-0 shadow-sm cursor-pointer hover:ring-2 hover:ring-blue-400 hover:scale-105 transition-all duration-200 border-none focus:outline-none relative"
             onClick={() => !imageError && setIsZoomed(true)}
           >
             {!imageError ? (
-              <img
+              <Image
                 src="/Photo_Profile.webp"
                 alt="Sultan Abdul Fatah"
+                width={48}
+                height={48}
                 className="w-full h-full object-cover"
                 onError={() => setImageError(true)}
               />
@@ -58,9 +61,11 @@ export default function AuthorProfile() {
             isZoomed ? "scale-100" : "scale-50"
           }`}
         >
-          <img
+          <Image
             src="/Photo_Profile.webp"
             alt="Sultan Abdul Fatah Enlarged"
+            width={320}
+            height={320}
             className="w-full h-full object-cover"
           />
         </div>

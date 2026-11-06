@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Lora, Geist } from "next/font/google";
+import { Inter, Lora, Geist, Orbitron } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { cn } from "@/lib/utils";
 import "./globals.css";
@@ -7,6 +7,11 @@ import "./globals.css";
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const lora = Lora({ subsets: ["latin"], variable: "--font-lora" });
+const orbitron = Orbitron({
+  subsets: ["latin"],
+  variable: "--font-orbitron",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Sultan Abdul Fatah - Portfolio",
@@ -26,6 +31,8 @@ export const metadata: Metadata = {
   creator: "Sultan Abdul Fatah",
 };
 
+import AppShell from "@/components/AppShell";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -34,14 +41,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn("font-sans", geist.variable)}
+      className={cn("font-sans", geist.variable, orbitron.variable)}
       suppressHydrationWarning
     >
       <body
-        className={`${inter.variable} ${lora.variable} font-sans antialiased bg-[#FAF9F6] dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-300 ease-in-out`}
+        className={`${inter.variable} ${lora.variable} font-sans antialiased bg-[var(--color-surface,#f9f9fb)] dark:bg-[var(--color-surface,#141417)] text-[var(--color-text-primary,#0d0d0d)] dark:text-[var(--color-text-primary,#f4f4f5)] p-2 h-screen overflow-hidden transition-colors duration-300 ease-in-out`}
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          {children}
+          <AppShell>{children}</AppShell>
         </ThemeProvider>
       </body>
     </html>

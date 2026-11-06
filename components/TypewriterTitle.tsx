@@ -2,18 +2,18 @@
 
 import { useState, useEffect } from "react";
 
+const phrases = [
+  'Sultan says "Hi, welcome to my little corner of the internet."',
+  "He builds things with code, not magic tricks. Vibe code counts too.",
+  "I'm a data enthusiast.",
+  "Also, a Software Engineer.",
+];
+
 export default function TypewriterTitle() {
   const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
   const [loopNum, setLoopNum] = useState(0);
   const [typingSpeed, setTypingSpeed] = useState(80);
-
-  const phrases = [
-    'Sultan says "Hi, welcome to my little corner of the internet."',
-    "He builds things with code, not magic tricks. Vibe code counts too.",
-    "I'm a data enthusiast.",
-    "Also, a Software Engineer.",
-  ];
 
   useEffect(() => {
     const i = loopNum % phrases.length;
@@ -35,9 +35,11 @@ export default function TypewriterTitle() {
     if (!isDeleting && displayText === fullText) {
       timeout = setTimeout(() => setIsDeleting(true), 2000);
     } else if (isDeleting && displayText === "") {
-      setIsDeleting(false);
-      setLoopNum(loopNum + 1);
-      setTypingSpeed(500);
+      timeout = setTimeout(() => {
+        setIsDeleting(false);
+        setLoopNum((prev) => prev + 1);
+        setTypingSpeed(500);
+      }, 0);
     }
 
     return () => clearTimeout(timeout);

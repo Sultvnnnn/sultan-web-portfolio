@@ -1,41 +1,153 @@
 "use client";
 
-import { useState } from "react";
-import ThemeTransitionStyles from "@/components/ThemeTransitionStyles";
-import Navbar from "@/components/Navbar";
-import Sidebar from "@/components/Sidebar";
-import ScrollingTags from "@/components/ScrollingTags"; // <-- Tambahkan import ini
-import TypewriterTitle from "@/components/TypewriterTitle";
-import AuthorProfile from "@/components/AuthorProfile";
-import ArticleContent from "@/components/ArticleContent";
+import { useState, useEffect, Suspense, useRef } from "react";
+import { RotateCcw } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { useChat } from "@ai-sdk/react";
+import ChatMessages, { getMessageText } from "@/components/chat/ChatMessages";
+import ChatInput from "@/components/chat/ChatInput";
+import ParticleField from "@/components/ParticleField";
+import AsciiBackground from "@/components/chat/AsciiBackground";
 
-export default function Home() {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+interface ChatConciergeContentProps {
+  initialQuery?: string;
+}
 
-  const toggleSidebar = () => {
-    setIsSidebarOpen(!isSidebarOpen);
+function ChatConciergeContent({ initialQuery = "" }: ChatConciergeContentProps) {
+  const {
+    messages,
+    sendMessage,
+    status,
+    stop,
+    error,
+    setMessages,
+  } = useChat({ throttle: 50 });
+
+  const [isComposerActive, setIsComposerActive] = useState(false);
+  const initialSentRef = useRef(false);
+
+  const isLoading = status === "submitted" || status === "streaming";
+
+  useEffect(() => {
+    if (initialQuery && !initialSentRef.current && messages.length === 0) {
+      initialSentRef.current = true;
+      sendMessage({ text: initialQuery });
+    }
+  }, [initialQuery, sendMessage, messages.length]);
+
+  const handleSendMessage = (text: string) => {
+    if (!text.trim()) return;
+    sendMessage({ text: text.trim() });
   };
 
-  return (
-    <>
-      <ThemeTransitionStyles />
-      <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 font-lora">
-        <Navbar isSidebarOpen={isSidebarOpen} toggleSidebar={toggleSidebar} />
-        <Sidebar isOpen={isSidebarOpen} onClose={toggleSidebar} />
+  const handleResetChat = () => {
+    stop();
+    setMessages([]);
+  };
 
-        <div
-          className={`pt-16 transition-[margin] duration-300 ease-in-out ${
-            isSidebarOpen ? "md:ml-72 ml-0" : "ml-0"
-          }`}
-        >
-          <main className="max-w-3xl mx-auto px-5 md:px-8 pt-8 md:pt-12 pb-24 w-full">
-            <ScrollingTags />
-            <TypewriterTitle />
-            <AuthorProfile />
-            <ArticleContent />
-          </main>
+  const lastMessage = messages[messages.length - 1];
+  const thinking =
+    isLoading && (lastMessage?.role !== "assistant" || !getMessageText(lastMessage).trim());
+
+  // State 1: Empty state (before first message)
+  if (messages.length === 0) {
+    return (
+      <div className="relative flex-1 flex flex-col justify-between h-full min-h-full w-full overflow-hidden">
+        {/* Interactive Antigravity Particle Field Underlay */}
+        <ParticleField isFormed={isComposerActive} />
+        <AsciiBackground active={thinking} />
+
+        <div className="relative z-10 flex-1 flex flex-col justify-between h-full min-h-full px-4 py-6 w-full">
+          {/* Top spacer to balance vertical centering */}
+          <div className="hidden md:block" />
+
+          {/* Center Block */}
+          <div className="w-full max-w-[768px] mx-auto flex flex-col items-center my-auto">
+            {/* Greeting: SATU baris saja, 24px/600, --color-text-primary */}
+            <h1 className="text-[24px] font-semibold font-sans tracking-normal text-zinc-900 dark:font-[family-name:var(--font-orbitron)] dark:tracking-wide dark:text-zinc-100 text-center mb-4">
+              Hi, I&apos;m Jocasta. Feel free to ask anything about Sultan.
+            </h1>
+
+            {/* Composer: 16px di bawah greeting */}
+            <ChatInput
+              onSendMessage={handleSendMessage}
+              isLoading={isLoading}
+              onActiveChange={setIsComposerActive}
+              onStop={stop}
+            />
+          </div>
+
+          {/* Footer disclaimer: SATU baris mono 13px --color-text-muted di dasar viewport */}
+          <footer className="w-full text-center py-2">
+            <p className="font-mono text-[13px] text-[var(--color-text-muted,#8c8c95)]">
+              Jocasta is an AI representative grounded strictly in Sultan&apos;s verified portfolio and experience.
+            </p>
+          </footer>
         </div>
       </div>
-    </>
+    );
+  }
+
+  // State 2: Active chat state (after first message)
+  return (
+    <div className="relative flex-1 flex flex-col justify-between h-full min-h-full w-full overflow-hidden px-4 pt-3 pb-4">
+      <AsciiBackground active={thinking} />
+      {/* Top Bar Reset */}
+      <div className="relative z-10 max-w-[768px] mx-auto w-full flex justify-end items-center pb-2 mb-2 border-b border-[var(--color-border-hairline,rgba(0,0,0,0.08))] dark:border-[var(--color-border-hairline,rgba(255,255,255,0.09))]">
+        <button
+          type="button"
+          onClick={handleResetChat}
+          aria-label="Reset chat"
+          title="Reset chat"
+          className="p-1.5 rounded-md text-zinc-500 hover:text-zinc-900 hover:bg-zinc-200/70 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:bg-zinc-800/50 transition-colors cursor-pointer"
+        >
+          <RotateCcw className="w-4 h-4" />
+        </button>
+      </div>
+
+      {/* Message List */}
+      <div className="relative z-10 flex-1 overflow-y-auto w-full">
+        <ChatMessages
+          messages={messages}
+          isLoading={isLoading}
+          status={status}
+          error={error}
+        />
+      </div>
+
+      {/* Fixed Composer at bottom */}
+      <div className="sticky bottom-0 z-10 pt-2 pb-1 bg-[var(--color-canvas,#ffffff)]/90 dark:bg-[var(--color-canvas,#09090b)]/90 backdrop-blur-md w-full">
+        <ChatInput
+          onSendMessage={handleSendMessage}
+          isLoading={isLoading}
+          onStop={stop}
+        />
+        <p className="font-mono text-[11px] text-[var(--color-text-muted,#8c8c95)] text-center mt-2">
+          Jocasta is an AI representative grounded strictly in Sultan&apos;s verified portfolio and experience.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function ChatWrapper() {
+  const searchParams = useSearchParams();
+  const query = searchParams.get("q") || "";
+  return <ChatConciergeContent key={query} initialQuery={query} />;
+}
+
+export default function Home() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex items-center justify-center min-h-[60vh]">
+          <span className="text-xs font-mono text-[var(--color-text-muted,#8c8c95)]">
+            Memuat…
+          </span>
+        </div>
+      }
+    >
+      <ChatWrapper />
+    </Suspense>
   );
 }
