@@ -131,14 +131,17 @@ export async function POST(req: NextRequest) {
       baseURL,
     });
 
-    const primaryModel = process.env.AI_MODEL_PRIMARY || "nutaraline/deepseek-v4.1-flash-1017";
+    // Bare ids match the public Nutaraline API (AI_BASE_URL). A gateway in
+    // front of it (local 9router) needs provider prefixes, so set AI_MODEL_*
+    // in .env.local there instead of changing these defaults.
+    const primaryModel = process.env.AI_MODEL_PRIMARY || "deepseek-v4.1-flash-1017";
     const modelCandidates = [
       primaryModel,
       process.env.AI_MODEL_FALLBACK_1 ||
         process.env.AI_MODEL_FALLBACK ||
-        "nutaraline/mercury-3",
-      process.env.AI_MODEL_FALLBACK_2 || "nutaraline/glm-5.3",
-      process.env.AI_MODEL_FALLBACK_3 || "nutaraline/nemotron-3.5-super-vl",
+        "mercury-3",
+      process.env.AI_MODEL_FALLBACK_2 || "glm-5.3",
+      process.env.AI_MODEL_FALLBACK_3 || "nemotron-3.5-super-vl",
     ].filter((model, idx, all) => Boolean(model) && all.indexOf(model) === idx);
 
     const generation = {
