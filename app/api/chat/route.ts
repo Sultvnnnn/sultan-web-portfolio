@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { createOpenAI } from "@ai-sdk/openai";
-import { streamText } from "ai";
+import { createUIMessageStreamResponse, streamText, toUIMessageStream } from "ai";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { knowledgeBase } from "@/lib/db/schema";
@@ -131,8 +131,18 @@ export async function POST(req: NextRequest) {
       baseURL,
     });
 
-    const primaryModel = process.env.AI_MODEL_PRIMARY || "deepseek-v4.1-flash:paid";
-    const fallbackModel = process.env.AI_MODEL_FALLBACK || "nemotron-3.5-lightning";
+    // Bare ids match the public Nutaraline API (AI_BASE_URL). A gateway in
+    // front of it (local 9router) needs provider prefixes, so set AI_MODEL_*
+    // in .env.local there instead of changing these defaults.
+    const primaryModel = process.env.AI_MODEL_PRIMARY || "deepseek-v4.1-flash-1017";
+    const modelCandidates = [
+      primaryModel,
+      process.env.AI_MODEL_FALLBACK_1 ||
+        process.env.AI_MODEL_FALLBACK ||
+        "mercury-3",
+      process.env.AI_MODEL_FALLBACK_2 || "glm-5.3",
+      process.env.AI_MODEL_FALLBACK_3 || "nemotron-3.5-super-vl",
+    ].filter((model, idx, all) => Boolean(model) && all.indexOf(model) === idx);
 
     const generation = {
       system: systemPrompt,
@@ -142,33 +152,42 @@ export async function POST(req: NextRequest) {
       presencePenalty: 0.1,
     } as const;
 
-    let streamResult;
+    // Try each candidate until one actually starts emitting. A candidate is only
+    // abandoned when the stream fails to open, never after tokens were emitted.
+    for (const modelId of modelCandidates) {
+      const result = streamText({ model: openai.chat(modelId), ...generation });
 
-    try {
-      const primaryStream = streamText({
-        model: openai.chat(primaryModel),
-        ...generation,
-      });
+      try {
+        await result.response;
+      } catch (startupError) {
+        console.warn(
+          `AI model "${modelId}" failed to start, trying next candidate:`,
+          startupError
+        );
+        continue;
+      }
 
-      // Probe stream initiation to detect immediate gateway/model errors
-      const probeReader = primaryStream.textStream.getReader();
-      await probeReader.read();
-      probeReader.releaseLock();
-
-      streamResult = primaryStream;
-    } catch (primaryError) {
-      console.warn(
-        `Primary model (${primaryModel}) failed. Falling back to (${fallbackModel}):`,
-        primaryError
-      );
-
-      streamResult = streamText({
-        model: openai.chat(fallbackModel),
-        ...generation,
+      return createUIMessageStreamResponse({
+        stream: toUIMessageStream({
+          stream: result.fullStream,
+          onError: (error) =>
+            error instanceof Error ? error.message : "Stream processing failed.",
+        }),
       });
     }
 
-    return streamResult.toUIMessageStreamResponse();
+    console.error("All configured AI models failed to start:", modelCandidates.join(", "));
+
+    return new Response(
+      JSON.stringify({
+        error:
+          "Semua model AI sedang tidak tersedia, coba lagi nanti atau hubungi Sultan lewat /contact.",
+      }),
+      {
+        status: 502,
+        headers: { "Content-Type": "application/json" },
+      }
+    );
   } catch (error) {
     console.error("Chat route handler error:", error);
     return new Response(
