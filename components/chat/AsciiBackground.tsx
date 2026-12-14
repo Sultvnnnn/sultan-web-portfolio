@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 const CHARS = " ·∙•:-=+*#";
 const FONT_SIZE = 12;
@@ -10,7 +10,6 @@ const HARMONIC_SUM = Array.from({ length: HARMONICS }, (_, i) => 1 / (i + 1)).re
   (sum, weight) => sum + weight,
   0,
 );
-const FADE_MS = 700;
 
 /** Same hash as morph.js `K`. */
 function hash(x: number, y: number): number {
@@ -60,20 +59,9 @@ function paint(
 export default function AsciiBackground({ active }: { active: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const activeRef = useRef(active);
-  const [mounted, setMounted] = useState(active);
 
   useEffect(() => {
     activeRef.current = active;
-    if (active) {
-      setMounted(true);
-      return;
-    }
-    const timer = window.setTimeout(() => setMounted(false), FADE_MS);
-    return () => window.clearTimeout(timer);
-  }, [active]);
-
-  useEffect(() => {
-    if (!mounted) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -130,9 +118,7 @@ export default function AsciiBackground({ active }: { active: boolean }) {
       observer.disconnect();
       window.removeEventListener("resize", onResize);
     };
-  }, [mounted, active]);
-
-  if (!mounted) return null;
+  }, [active]);
 
   return (
     <canvas

@@ -101,15 +101,7 @@ function usePacedText(text: string, active: boolean): string {
 
   useEffect(() => {
     targetRef.current = text;
-    if (!active) {
-      setShown(text);
-      return;
-    }
-    if (text.length < shownRef.current.length) {
-      shownRef.current = "";
-      setShown("");
-    }
-  }, [text, active]);
+  }, [text]);
 
   useEffect(() => {
     if (!active) return;
@@ -119,6 +111,12 @@ function usePacedText(text: string, active: boolean): string {
     const tick = (now: number) => {
       const target = targetRef.current;
       const current = shownRef.current;
+      if (current.length > target.length) {
+        shownRef.current = "";
+        setShown("");
+        frame = requestAnimationFrame(tick);
+        return;
+      }
       const backlog = target.length - current.length;
       if (backlog > 0 && now - last >= TICK_MS) {
         const next = target.slice(0, current.length + drainCount(backlog));
