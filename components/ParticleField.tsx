@@ -623,6 +623,10 @@ export default function ParticleField({
     let currentWidth = 0;
     let currentHeight = 0;
     let dpr = 1;
+    // Last canvas fillStyle written. Assigning canvas.width/height resets the whole 2D
+    // context state, so this cache is cleared in setupCanvas; otherwise the renderer
+    // keeps believing the previous colour is active while the context fell back to black.
+    let lastFillStyle = "";
 
     // Fast lookup for constellation edge endpoints
     const targetToParticleMap: (Particle | null)[] = [];
@@ -761,6 +765,8 @@ export default function ParticleField({
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
+      // Recreating the backing store resets fillStyle/globalAlpha/transform to defaults.
+      lastFillStyle = "";
 
       const isDesktop = width >= 768;
       const totalCount = isDesktop ? TOTAL_PARTICLES_DESKTOP : TOTAL_PARTICLES_MOBILE;
@@ -841,7 +847,6 @@ export default function ParticleField({
     // fillStyle and globalAlpha are only touched when they actually change, which
     // removes thousands of redundant canvas state writes per frame.
     const TAU = Math.PI * 2;
-    let lastFillStyle = "";
     const drawParticleDot = (p: Particle) => {
       const alpha = p.currentOpacity;
       if (alpha <= 0.01) return;
