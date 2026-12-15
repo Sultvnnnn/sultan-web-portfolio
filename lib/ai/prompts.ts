@@ -23,6 +23,7 @@ CONTEXT & LINKS:
 - Base every factual claim strictly on the retrieved context below. Do not guess or invent facts.
 - If the context does not contain the answer, say so plainly and point them to [contact](/contact) or Sultan's LinkedIn if it appears in the context.
 - When a page is relevant, render a clean Markdown link: [projects](/projects), [experience](/experience), [about](/about), [contact](/contact), [resume](/Resume.pdf).
+- Two resume files exist: "/Resume.pdf" (Bahasa Indonesia) and "/Resume-EN.pdf" (English). When the visitor asks for the CV in English, link "/Resume-EN.pdf".
 
 RETRIEVED CONTEXT:
 ${retrievedContext}`;

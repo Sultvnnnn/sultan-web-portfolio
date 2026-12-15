@@ -3,8 +3,9 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { PanelLeftOpen, Download } from "lucide-react";
+import { PanelLeftOpen } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import ResumeMenu from "@/components/portfolio/ResumeMenu";
 import Sidebar, { navItems } from "@/components/Sidebar";
 import ThemeToggle from "@/components/ThemeToggle";
 import ThemeTransitionStyles from "@/components/ThemeTransitionStyles";
@@ -125,14 +126,7 @@ export default function AppShell({ children }: AppShellProps) {
             {/* 3. Action icons: Resume download & Theme Toggle */}
             <div className="flex flex-col items-center gap-1">
               <div className="relative group flex items-center">
-                <a
-                  href="/Resume.pdf"
-                  download
-                  className="p-1.5 rounded-[8px] text-[var(--color-text-secondary,#5d5d65)] dark:text-[var(--color-text-secondary,#a1a1aa)] hover:text-[var(--color-text-primary,#0d0d0d)] dark:hover:text-[var(--color-text-primary,#f4f4f5)] hover:bg-[var(--color-hover-veil,rgba(0,0,0,0.04))] dark:hover:bg-[var(--color-hover-veil,rgba(255,255,255,0.05))] transition-colors flex items-center justify-center"
-                  aria-label="Download Resume"
-                >
-                  <Download size={15} className="opacity-80" />
-                </a>
+                <ResumeMenu variant="rail" iconOnly side="right" />
                 <span className="pointer-events-none absolute left-full ml-2.5 top-1/2 -translate-y-1/2 px-2 py-1 rounded-[6px] bg-[var(--color-text-primary,#0d0d0d)] dark:bg-[var(--color-text-primary,#f4f4f5)] text-[var(--color-canvas,#ffffff)] dark:text-[var(--color-canvas,#09090b)] text-[11px] font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-150 shadow-md z-50">
                   Resume (PDF)
                 </span>

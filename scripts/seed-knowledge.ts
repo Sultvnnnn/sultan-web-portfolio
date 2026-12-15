@@ -139,8 +139,8 @@ async function seed() {
     {
       title: "Kontak, Kolaborasi & Unduh Resume CV Sultan Abdul Fatah",
       category: "bio",
-      content: `Informasi kontak dan peluang kolaborasi bersama Sultan Abdul Fatah:\n- Email resmi: ${profileData.email}\n- LinkedIn: ${profileData.linkedin}\n- GitHub: ${profileData.github}\n- Lokasi: ${profileData.location}\n- Status: Terbuka untuk magang (internship), proyek kolaborasi AI/Software Engineering, dan riset terapan.\n- Unduh Berkas Resume: Berkas Curriculum Vitae resmi Sultan format PDF dapat diunduh langsung melalui tautan /Resume.pdf atau tombol di sidebar footer.`,
-      metadata: { slug: "contact", links: ["/contact", "/Resume.pdf"] },
+      content: `Informasi kontak dan peluang kolaborasi bersama Sultan Abdul Fatah:\n- Email resmi: ${profileData.email}\n- LinkedIn: ${profileData.linkedin}\n- GitHub: ${profileData.github}\n- Lokasi: ${profileData.location}\n- Status: Terbuka untuk magang (internship), proyek kolaborasi AI/Software Engineering, dan riset terapan.\n- Unduh Berkas Resume: Berkas Curriculum Vitae resmi Sultan format PDF tersedia dalam dua versi, yaitu Bahasa Indonesia (/Resume.pdf) dan English (/Resume-EN.pdf), serta dapat diakses melalui tombol Resume di sidebar footer.`,
+      metadata: { slug: "contact", links: ["/contact", "/Resume.pdf", "/Resume-EN.pdf"] },
     },
   ];
 

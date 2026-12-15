@@ -4,13 +4,13 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
+import ResumeMenu from "@/components/portfolio/ResumeMenu";
 import {
   Home,
   User,
   FolderGit2,
   GraduationCap,
   Mail,
-  Download,
   PanelLeftClose,
 } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -152,35 +152,13 @@ function SidebarContent({
 
       {/* 3. Footer sidebar (hairline border on inner container) */}
       <div className="pt-2 border-t border-[var(--color-border-hairline,rgba(0,0,0,0.08))] dark:border-[var(--color-border-hairline,rgba(255,255,255,0.09))] space-y-2">
-        <a
-          href="/Resume.pdf"
-          download
-          className="flex items-center justify-between w-full px-3 py-2 rounded-[10px] text-xs font-mono text-[var(--color-text-secondary,#5d5d65)] dark:text-[var(--color-text-secondary,#a1a1aa)] hover:text-[var(--color-text-primary,#0d0d0d)] dark:hover:text-[var(--color-text-primary,#f4f4f5)] hover:bg-[var(--color-hover-veil,rgba(0,0,0,0.04))] dark:hover:bg-[var(--color-hover-veil,rgba(255,255,255,0.05))] transition-colors"
-        >
-          <span className="flex items-center gap-2">
-            <Download size={14} className="shrink-0" />
-            <span
-              className={cn(
-                "inline-block whitespace-nowrap transition-all duration-150 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none",
-                isOpen
-                  ? "opacity-100 translate-x-0"
-                  : "opacity-0 -translate-x-1 pointer-events-none"
-              )}
-            >
-              Download Resume
-            </span>
-          </span>
-          <span
-            className={cn(
-              "text-[10px] text-[var(--color-text-muted,#8c8c95)] whitespace-nowrap transition-all duration-150 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none",
-              isOpen
-                ? "opacity-100 translate-x-0"
-                : "opacity-0 -translate-x-1 pointer-events-none"
-            )}
-          >
-            PDF
-          </span>
-        </a>
+        {isOpen ? (
+          <ResumeMenu variant="row" side="above" align="start" />
+        ) : (
+          <div className="flex justify-center">
+            <ResumeMenu variant="rail" iconOnly side="right" />
+          </div>
+        )}
 
         <div
           className={cn(

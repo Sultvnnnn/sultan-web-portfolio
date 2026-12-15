@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Download, FileText, Sparkles, Mail } from "lucide-react";
+import { FileText, Mail, Sparkles } from "lucide-react";
 import TimelineItem from "@/components/portfolio/TimelineItem";
+import ResumeMenu from "@/components/portfolio/ResumeMenu";
 import { experiencesData } from "@/lib/data/portfolio";
 
 export const metadata: Metadata = {
@@ -50,14 +51,7 @@ export default function ExperiencePage() {
             >
               <span>Preview</span>
             </a>
-            <a
-              href="/Resume.pdf"
-              download
-              className="inline-flex items-center gap-1.5 text-xs font-mono px-3.5 py-2 rounded-[8px] bg-black dark:bg-white text-white dark:text-black hover:opacity-90 transition-opacity"
-            >
-              <Download size={13} />
-              <span>Download PDF</span>
-            </a>
+            <ResumeMenu variant="primary" />
           </div>
         </div>
       </div>

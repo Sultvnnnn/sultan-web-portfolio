@@ -9,9 +9,10 @@ export function generateLocalResponse(query: string): {
   // 1. Resume / CV
   if (q.includes("resume") || q.includes("cv") || q.includes("unduh") || q.includes("download")) {
     return {
-      content: `Anda dapat mengunduh berkas Curriculum Vitae resmi Sultan Abdul Fatah (format PDF) langsung melalui tautan di bawah ini. Dokumen tersebut merangkum riwayat pendidikan, pengalaman kerja magang di Studio Yoga meMULAi, penghargaan bootcamp Data Science DBS Foundation, serta daftar proyek teknis secara lengkap.`,
+      content: `Anda dapat mengunduh berkas Curriculum Vitae resmi Sultan Abdul Fatah (format PDF) langsung melalui tautan di bawah ini. Tersedia dua versi: Bahasa Indonesia dan English. Dokumen tersebut merangkum riwayat pendidikan, pengalaman kerja magang di Studio Yoga meMULAi, penghargaan bootcamp Data Science DBS Foundation, serta daftar proyek teknis secara lengkap.`,
       links: [
-        { label: "Unduh Resume (PDF)", href: "/Resume.pdf" },
+        { label: "Unduh CV (Bahasa Indonesia)", href: "/Resume.pdf" },
+        { label: "Unduh CV (English)", href: "/Resume-EN.pdf" },
         { label: "Lihat Halaman Kredensial", href: "/experience" },
       ],
     };

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Download, Sparkles, FolderGit2 } from "lucide-react";
 import AuthorProfile from "@/components/AuthorProfile";
+import ResumeMenu from "@/components/portfolio/ResumeMenu";
 import ScrollingTags from "@/components/ScrollingTags";
 import { profileData } from "@/lib/data/portfolio";
 
@@ -135,14 +136,7 @@ export default function AboutPage() {
             <span>Showcase</span>
           </Link>
 
-          <a
-            href="/Resume.pdf"
-            download
-            className="inline-flex items-center gap-2 text-xs font-mono px-3 py-2 rounded-[10px] bg-black dark:bg-white text-white dark:text-black hover:opacity-90 transition-opacity"
-          >
-            <Download size={14} />
-            <span>Download CV</span>
-          </a>
+          <ResumeMenu variant="ghost" />
         </div>
       </div>
     </main>
