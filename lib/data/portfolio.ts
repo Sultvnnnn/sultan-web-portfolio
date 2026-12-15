@@ -55,14 +55,15 @@ export interface Profile {
 export const profileData: Profile = {
   name: "Sultan Abdul Fatah",
   nickname: "Sultan",
-  title: "AI & Software Engineer | Data Enthusiast",
-  headline: "Mahasiswa Informatika yang fokus mengembangkan solusi Kecerdasan Buatan dan Rekayasa Perangkat Lunak.",
-  bio: "Mahasiswa Informatika yang berfokus mengembangkan keterampilan praktis di bidang Kecerdasan Buatan (AI), Large Language Models (LLM), Retrieval-Augmented Generation (RAG), dan Sains Data untuk memecahkan masalah nyata serta membangun sistem terdistribusi modern.",
+  title: "AI Engineer & Data",
+  headline:
+    "Mahasiswa Informatika ITTS. Membangun sistem AI yang dipakai orang, bukan hanya demo.",
+  bio: "Mahasiswa Informatika semester lima di Institut Teknologi Tangerang Selatan dengan IPK 3,90 dari 4,00. Sebagian besar pekerjaannya ada di dua sisi: membuat model dan data benar-benar terpakai di produk, lalu menjaga bagian teknisnya tetap bisa dibaca orang lain. Magang terakhir di Studio Yoga meMULAi sebagai AI Engineer Intern, membangun asisten dukungan pelanggan berbasis RAG yang terhubung ke WhatsApp.",
   location: "Tangerang, Indonesia",
   email: "sultan.fatahhh@gmail.com",
   github: "https://github.com/Sultvnnnn",
   linkedin: "https://linkedin.com/in/sultan-fatahhh",
-  status: "Open to opportunities",
+  status: "Terbuka untuk magang AI dan software",
   availability: "Tersedia untuk magang, proyek kolaborasi AI/Software Engineering, dan riset terapan.",
   education: {
     institution: "Institut Teknologi Tangerang Selatan",
