@@ -11,6 +11,9 @@ const HARMONIC_SUM = Array.from({ length: HARMONICS }, (_, i) => 1 / (i + 1)).re
   0,
 );
 const FADE_MS = 700;
+// The ascii field is decorative; 30 fps halves the glyph painting cost with no
+// perceptible difference in a slow-moving wave.
+const PAINT_INTERVAL_MS = 1000 / 30;
 
 /** Same hash as morph.js `K`. */
 function hash(x: number, y: number): number {
@@ -38,6 +41,8 @@ function paint(
   ctx.font = `${FONT_SIZE}px monospace`;
   ctx.textBaseline = "top";
 
+  let lastStyle = "";
+
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < cols; col++) {
       let wave = 0;
@@ -51,7 +56,14 @@ function paint(
 
       const intensity = (sample - 0.28) / 0.72;
       const glyph = CHARS[Math.min(CHARS.length - 1, Math.floor(intensity * CHARS.length))];
-      ctx.fillStyle = `rgba(${r},${g},${b},${intensity * cap})`;
+      // Quantised alpha keeps the canvas fillStyle stable between neighbouring cells,
+      // so one style assignment covers many glyphs instead of one per glyph.
+      const alpha = Math.round(intensity * cap * 24) / 24;
+      const style = `rgba(${r},${g},${b},${alpha})`;
+      if (style !== lastStyle) {
+        ctx.fillStyle = style;
+        lastStyle = style;
+      }
       ctx.fillText(glyph, col * cellX, row * cellY);
     }
   }
@@ -82,9 +94,15 @@ export default function AsciiBackground({ active }: { active: boolean }) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
     let stopped = false;
+    let lastPaint = 0;
 
     const draw = (now: number) => {
       if (stopped || !activeRef.current) return;
+      if (!reduced && now - lastPaint < PAINT_INTERVAL_MS) {
+        frame = requestAnimationFrame(draw);
+        return;
+      }
+      lastPaint = now;
       const rect = canvas.getBoundingClientRect();
       const width = Math.max(1, Math.floor(rect.width));
       const height = Math.max(1, Math.floor(rect.height));
