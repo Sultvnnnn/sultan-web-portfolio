@@ -885,6 +885,14 @@ export default function ParticleField({
 
       lastRenderTime = time;
 
+      // A theme switch snapshots the page and sweeps a clip-path over it. The field keeps
+      // animating underneath and competes with that sweep for main-thread frames, so it is
+      // paused for the ~400 ms the transition attribute is present.
+      if (document.documentElement.hasAttribute("data-theme-transition")) {
+        animationFrameId = requestAnimationFrame(render);
+        return;
+      }
+
       // Normalized delta time: 1.0 at standard 60 FPS (16.667ms).
       // Clamped between 0.1 and 2.0 to guard against browser tab switches or sudden lag spikes.
       const dt = Math.min(Math.max(deltaMs / 16.6667, 0.1), 2.0);
