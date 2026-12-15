@@ -24,6 +24,12 @@ export const SHOOTING_INTERVAL_MS = [7000, 14000];
 // General pool & flow tuning (Abundant, expansive constellation plexus mesh)
 export const TOTAL_PARTICLES_DESKTOP = 1700;
 export const TOTAL_PARTICLES_MOBILE = 800;
+
+// Frame budget: skip frames faster than this on high-refresh (120/144 Hz) displays.
+export const HIGH_REFRESH_SKIP_MS = 8.5;
+// Dots at or below this size are drawn as cheap fillRect quads instead of arc paths;
+// at 1-2 px the shape difference is not visible but the draw cost drops sharply.
+export const QUAD_DOT_MAX_SIZE = 2.6;
 export const TARGET_COUNT_DESKTOP = 800;
 export const TARGET_COUNT_MOBILE = 380;
 export const EMIT_INTERVAL_MS = 70;
@@ -831,9 +837,47 @@ export default function ParticleField({
     let wasFormed = false;
     let lastBlurTime = 0;
 
+    // Shared dot renderer: one culled, state-diffed draw call per particle.
+    // fillStyle and globalAlpha are only touched when they actually change, which
+    // removes thousands of redundant canvas state writes per frame.
+    const TAU = Math.PI * 2;
+    let lastFillStyle = "";
+    const drawParticleDot = (p: Particle) => {
+      const alpha = p.currentOpacity;
+      if (alpha <= 0.01) return;
+
+      const x = p.currentX + p.magOffsetX;
+      const y = p.currentY + p.magOffsetY;
+      if (x < -8 || y < -8 || x > currentWidth + 8 || y > currentHeight + 8) return;
+
+      ctx.globalAlpha = alpha > 1 ? 1 : alpha;
+      if (p.currentColor !== lastFillStyle) {
+        ctx.fillStyle = p.currentColor;
+        lastFillStyle = p.currentColor;
+      }
+
+      const size = p.currentSize;
+      if (size <= QUAD_DOT_MAX_SIZE) {
+        ctx.fillRect(x - size * 0.5, y - size * 0.5, size, size);
+      } else {
+        ctx.beginPath();
+        ctx.arc(x, y, size * 0.5, 0, TAU);
+        ctx.fill();
+      }
+    };
+
     const render = (time: number) => {
       if (!lastRenderTime) lastRenderTime = time;
       const deltaMs = time - lastRenderTime;
+
+      // High-refresh guard: on 120/144 Hz displays every other frame is skipped so the
+      // particle physics does not run twice as often for no visible gain. Displays at
+      // 60-85 Hz are unaffected.
+      if (deltaMs < HIGH_REFRESH_SKIP_MS) {
+        animationFrameId = requestAnimationFrame(render);
+        return;
+      }
+
       lastRenderTime = time;
 
       // Normalized delta time: 1.0 at standard 60 FPS (16.667ms).
@@ -1010,6 +1054,11 @@ export default function ParticleField({
       // 1. UPDATE PARTICLES PHYSICS & RENDER VALUES
       // ----------------------------------------------------------------------
       const ambientDim = 1 - 0.15 * focusBlend; // Redupkan ambient 15% saat formed
+
+      // Spring damping is frame-constant, so it is resolved once per frame instead of
+      // twice per particle (Math.pow is expensive at 1700 particles x 60 fps).
+      const dampVx = Math.pow(0.84, dt);
+      const dampOffset = Math.pow(0.88, dt);
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
@@ -1271,8 +1320,6 @@ export default function ParticleField({
         if (p.magOffsetX !== 0 || p.magOffsetY !== 0 || p.magVx !== 0 || p.magVy !== 0) {
           p.magOffsetX += p.magVx * dt;
           p.magOffsetY += p.magVy * dt;
-          const dampVx = Math.pow(0.84, dt);
-          const dampOffset = Math.pow(0.88, dt);
           p.magVx *= dampVx;
           p.magVy *= dampVx;
           p.magOffsetX *= dampOffset;
@@ -1294,17 +1341,7 @@ export default function ParticleField({
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         if (p.phase === "DRIFT" || p.phase === "RETURN" || p.phase === "DISPERSE") {
-          if (p.currentOpacity > 0.01) {
-            const posX = p.currentX + p.magOffsetX;
-            const posY = p.currentY + p.magOffsetY;
-            const radius = p.currentSize * 0.5;
-
-            ctx.globalAlpha = Math.min(1.0, Math.max(0.0, p.currentOpacity));
-            ctx.fillStyle = p.currentColor;
-            ctx.beginPath();
-            ctx.arc(posX, posY, radius, 0, Math.PI * 2);
-            ctx.fill();
-          }
+          drawParticleDot(p);
         }
       }
 
@@ -1360,17 +1397,7 @@ export default function ParticleField({
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         if (p.phase === "TRAVEL" || p.phase === "HOLD" || p.phase === "DISSOLVE") {
-          if (p.currentOpacity > 0.01) {
-            const posX = p.currentX + p.magOffsetX;
-            const posY = p.currentY + p.magOffsetY;
-            const radius = p.currentSize * 0.5;
-
-            ctx.globalAlpha = Math.min(1.0, Math.max(0.0, p.currentOpacity));
-            ctx.fillStyle = p.currentColor;
-            ctx.beginPath();
-            ctx.arc(posX, posY, radius, 0, Math.PI * 2);
-            ctx.fill();
-          }
+          drawParticleDot(p);
         }
       }
 

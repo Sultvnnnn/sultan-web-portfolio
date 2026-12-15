@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 import type { UIMessage } from "ai";
 import AsciiThinking from "@/components/chat/AsciiThinking";
 
-const TICK_MS = 8;
+const TICK_MS = 16;
 
 function drainCount(backlog: number): number {
   if (backlog > 80) return 12;
