@@ -112,17 +112,19 @@ export default function AboutPage() {
           <section id="profil" className="mt-12 scroll-mt-8">
             <SectionHead index="01" title="Profil" />
             <p className={`text-[15px] leading-[1.8] ${secondary}`}>
-              Saya kuliah Informatika di ITTS, sekarang semester lima, dengan IPK 3,90. Sebagian
-              besar waktu saya habis di pekerjaan yang jarang kelihatan keren: menyiapkan data
-              sampai bisa dipercaya, lalu merapikan kode supaya orang lain bisa melanjutkannya
-              tanpa harus bertanya ke saya.
+              Mahasiswa S1 Informatika di {profileData.education.institution} dengan fokus pada
+              Kecerdasan Buatan, Data Science, dan analisis data. IPK saat ini{" "}
+              {profileData.education.gpa}. Menguasai Python, Large Language Models dan
+              Retrieval-Augmented Generation (RAG), Machine Learning dengan Scikit-Learn, serta
+              SQL/PostgreSQL.
             </p>
             <p className={`mt-5 text-[15px] leading-[1.8] ${secondary}`}>
-              Magang terakhir di Studio Yoga meMULAi. Saya membangun asisten layanan pelanggan
-              berbasis RAG yang tersambung ke WhatsApp. Memanggil model bahasanya bukan bagian yang
-              sulit. Yang sulit adalah membuat pencarian konteksnya tepat, menjaga jawaban tetap di
-              dalam basis pengetahuan, dan tahu kapan percakapan harus diserahkan ke admin manusia.
-              Dua dari tiga masalah itu baru ketemu saat pengujian, bukan saat menulis kode.
+              Magang terakhir sebagai AI Engineer di Studio Yoga meMULAi, membangun asisten AI
+              layanan pelanggan berbasis RAG secara end-to-end yang terintegrasi dengan WhatsApp dan
+              Next.js. Di luar magang, lulus sebagai bagian dari 4% peserta terbaik dari 70.000
+              pendaftar nasional pada Coding Camp 2026: Data Scientist Specialization (Dicoding
+              Indonesia dan DBS Foundation), dengan proyek machine learning, uji hipotesis statistik,
+              dan analisis sentimen.
             </p>
           </section>
 

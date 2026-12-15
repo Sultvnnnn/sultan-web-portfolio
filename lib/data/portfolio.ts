@@ -70,7 +70,7 @@ export const profileData: Profile = {
   availability: "Tersedia untuk magang, proyek kolaborasi AI/Software Engineering, dan riset terapan.",
   education: {
     institution: "Institut Teknologi Tangerang Selatan",
-    degree: "Bachelor of Informatics",
+    degree: "S1 Informatika",
     gpa: "3.90 / 4.00",
     period: "Sep 2024 - Sep 2028 (Expected)",
   },
