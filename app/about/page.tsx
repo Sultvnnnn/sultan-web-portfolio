@@ -29,15 +29,9 @@ const sections = [
 ];
 
 const skills = [
-  {
-    label: "AI & data",
-    items: profileData.skills.ai_ml.map((skill) => skill.replace(/ \(.*\)$/, "")),
-  },
-  {
-    label: "Backend & web",
-    items: profileData.skills.web_backend.map((skill) => skill.replace(/ \(.*\)$/, "")),
-  },
-  { label: "Perkakas", items: profileData.skills.tools },
+  { label: "AI, ML & data", items: profileData.skills.ai_data },
+  { label: "Pemrograman & basis data", items: profileData.skills.languages_db },
+  { label: "Framework & alat", items: profileData.skills.frameworks_tools },
 ];
 
 const featured = projectsData
@@ -142,14 +136,21 @@ export default function AboutPage() {
               </Field>
               {internship && (
                 <Field label="Magang">
-                  {internship.role} di {internship.company}, {internship.period}. Remote dari
-                  Jakarta.
+                  {internship.role} di {internship.company}, {internship.period}.{" "}
+                  {internship.location}.
                 </Field>
               )}
               <Field label="Pelatihan">
-                Coding Camp 2026 Data Scientist dari Dicoding dan DBS Foundation. Lulus dengan skor
-                akhir 92 dan peer review 100, masuk 4% teratas dari 70.000 pendaftar.
+                Coding Camp 2026 Data Scientist dari Dicoding dan DBS Foundation. Lebih dari 900 jam
+                kurikulum, nilai rata-rata di atas 90/100, masuk 4% terbaik dari 70.000 pendaftar
+                nasional. Lulus kursus English for Business Communication dari The British Institute
+                dengan skor 88% (CEFR B2).
               </Field>
+              <Field label="Sertifikasi">
+                Fundamental Machine Learning (Dicoding, 90 jam) dan Fundamental Data Science
+                (Dicoding), keduanya 2026.
+              </Field>
+              <Field label="Bahasa">Indonesia (penutur asli), Inggris (menengah atas, CEFR B2).</Field>
               <Field label="Sedang dipelajari">
                 Mengukur kualitas retrieval di luar angka benchmark, memilih antara full-text search
                 Postgres dan pgvector, serta menata API yang tetap enak dipakai saat trafik naik.

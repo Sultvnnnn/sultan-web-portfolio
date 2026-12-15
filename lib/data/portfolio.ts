@@ -46,9 +46,12 @@ export interface Profile {
   };
   skills: {
     core: string[];
-    ai_ml: string[];
-    web_backend: string[];
-    tools: string[];
+    /** AI, ML and data science */
+    ai_data: string[];
+    /** Programming languages and databases */
+    languages_db: string[];
+    /** Frameworks and tooling */
+    frameworks_tools: string[];
   };
 }
 
@@ -77,40 +80,27 @@ export const profileData: Profile = {
       "Data Science",
       "Machine Learning",
       "Software Engineering",
-      "Web Development",
-      "Data Engineering",
     ],
-    ai_ml: [
+    ai_data: [
       "Retrieval-Augmented Generation (RAG)",
       "Large Language Models (LLM)",
       "Prompt Engineering",
-      "Vector Embeddings",
-      "pgvector",
-      "NLP",
-      "SMOTE",
+      "Vector Search (pgvector)",
       "Scikit-Learn",
+      "EDA",
+      "Data Wrangling",
     ],
-    web_backend: [
-      "Next.js (App Router)",
-      "React 19",
-      "TypeScript",
-      "Node.js",
-      "FastAPI",
-      "Tailwind CSS v4",
-      "Supabase",
-      "PostgreSQL",
-      "REST API",
-    ],
-    tools: ["Git", "GitHub", "Vercel", "Streamlit", "Jupyter", "Docker", "Bun"],
+    languages_db: ["Python", "JavaScript", "TypeScript", "SQL", "MySQL", "PostgreSQL"],
+    frameworks_tools: ["FastAPI", "Next.js", "Supabase", "Streamlit", "Vercel", "Git", "GitHub"],
   },
 };
 
 export const experiencesData: Experience[] = [
   {
     id: "exp-studio-yoga-memulai",
-    role: "Software Engineer Intern",
+    role: "AI Engineer (Magang)",
     company: "Studio Yoga meMULAi",
-    location: "Jakarta, Indonesia (Remote)",
+    location: "Jakarta, Indonesia",
     period: "Feb 2026 - May 2026",
     type: "work",
     description_bullets: [
@@ -132,8 +122,9 @@ export const experiencesData: Experience[] = [
       "Program bootcamp intensif untuk mencetak talenta digital melalui pembelajaran end-to-end dan proyek kolaboratif.",
     description_bullets: [
       "Menyelesaikan bootcamp intensif Data Science dan meraih sertifikat kompetensi teknis.",
-      "Berkolaborasi dalam tim untuk merancang sistem rekomendasi berbasis kecerdasan buatan (context-aware) secara end-to-end, mengeksekusi pra-pemrosesan data mentah hingga pemodelan algoritma Machine Learning, dan meraih Skor Akhir 92.",
-      "Meraih skor Peer Review sempurna (100) atas kontribusi teknis dan kolaborasi tim yang konsisten sepanjang proyek.",
+      "Menyelesaikan lebih dari 900 jam kurikulum Data Science dengan nilai rata-rata di atas 90/100.",
+      "Lulus sebagai Data Scientist dari program nasional yang selektif, diterima dalam 4% terbaik dari 70.000 pendaftar.",
+      "Menyelesaikan proyek capstone analitik end-to-end DeepWell serta kursus English for Business Communication dari The British Institute dengan skor 88% (CEFR B2).",
     ],
   },
   {

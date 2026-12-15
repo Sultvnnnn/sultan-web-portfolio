@@ -8,7 +8,7 @@ import { experiencesData } from "@/lib/data/portfolio";
 export const metadata: Metadata = {
   title: "Experience & Credentials — Sultan Abdul Fatah",
   description:
-    "Riwayat kerja Software Engineer Intern di Studio Yoga meMULAi, Bootcamp Data Science DBS Foundation x Dicoding, dan riwayat akademis.",
+    "Riwayat kerja sebagai AI Engineer magang di Studio Yoga meMULAi, Bootcamp Data Science DBS Foundation x Dicoding, dan riwayat akademis.",
 };
 
 export default function ExperiencePage() {

@@ -26,10 +26,11 @@ export function generateLocalResponse(query: string): {
     q.includes("stack") ||
     q.includes("kemampuan")
   ) {
-    const aiSkills = profileData.skills.ai_ml.join(", ");
-    const webSkills = profileData.skills.web_backend.join(", ");
+    const aiSkills = profileData.skills.ai_data.join(", ");
+    const webSkills = profileData.skills.languages_db.join(", ");
+    const toolSkills = profileData.skills.frameworks_tools.join(", ");
     return {
-      content: `Keahlian teknis utama Sultan Abdul Fatah terbagi menjadi dua pilar utama:\n\n1. **AI, LLM & Data Science**: ${aiSkills}.\n2. **Web & Backend Engineering**: ${webSkills}.\n\nSultan memiliki pengalaman nyata membangun pipeline RAG berbasis Supabase pgvector dan backend real-time.`,
+      content: `Keahlian teknis utama Sultan Abdul Fatah terbagi menjadi dua pilar utama:\n\n1. **AI, LLM & Data Science**: ${aiSkills}.\n2. **Pemrograman & basis data**: ${webSkills}.\n3. **Framework & alat**: ${toolSkills}.\n\nSultan memiliki pengalaman nyata membangun pipeline RAG berbasis Supabase pgvector dan backend real-time.`,
       links: [
         { label: "Lihat Profil Lengkap di About", href: "/about" },
         { label: "Eksplorasi Proyek", href: "/projects" },
@@ -69,7 +70,7 @@ export function generateLocalResponse(query: string): {
     q.includes("bootcamp")
   ) {
     return {
-      content: `Riwayat pengalaman profesional dan program intensif Sultan Abdul Fatah meliputi:\n\n1. **Studio Yoga meMULAi — Software Engineer Intern (Feb 2026 - May 2026)**:\n   Membangun pipeline RAG menggunakan Supabase pgvector, CMS internal untuk data Q&A embedding, backend service Node.js (Baileys) untuk chatbot WhatsApp, serta integrasi LLM Anthropic Claude.\n\n2. **Coding Camp by DBS Foundation x Dicoding Indonesia (Feb 2026 - Jul 2026)**:\n   Sebagai Data Science Awardee & Capstone Data Scientist, merancang sistem rekomendasi AI context-aware (Skor Akhir 92, Peer Review 100/100).`,
+      content: `Riwayat pengalaman profesional dan program intensif Sultan Abdul Fatah meliputi:\n\n1. **Studio Yoga meMULAi — AI Engineer magang (Feb 2026 - Mei 2026)**:\n   Membangun pipeline RAG menggunakan Supabase pgvector, CMS internal untuk data Q&A embedding, backend service Node.js (Baileys) untuk chatbot WhatsApp, serta integrasi LLM Anthropic Claude.\n\n2. **Coding Camp by DBS Foundation x Dicoding Indonesia (Jul 2026)**:\n   Sebagai Data Science Awardee & Capstone Data Scientist, lulus dengan nilai rata-rata di atas 90/100 dalam 900 jam kurikulum, dan termasuk 4% terbaik dari 70.000 pendaftar.`,
       links: [
         { label: "Riwayat Pengalaman Detail", href: "/experience" },
         { label: "Unduh Resume.pdf", href: "/Resume.pdf" },

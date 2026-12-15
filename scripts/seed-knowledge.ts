@@ -97,7 +97,7 @@ async function seed() {
     {
       title: "Keahlian Teknis & Tech Stack Sultan Abdul Fatah",
       category: "skill",
-      content: `Keahlian teknis utama Sultan Abdul Fatah:\n- AI & Machine Learning: ${profileData.skills.ai_ml.join(", ")}, RAG (Retrieval-Augmented Generation), Prompt Engineering, Vector Embeddings, pgvector, NLP, Scikit-Learn, SMOTE.\n- Web & Backend Development: ${profileData.skills.web_backend.join(", ")}, Next.js (App Router), React 19, TypeScript, Node.js, FastAPI, Supabase, PostgreSQL, REST API, Tailwind CSS v4.\n- Core Disciplines: ${profileData.skills.core.join(", ")}.\n- Tools & DevOps: ${profileData.skills.tools.join(", ")}, Bun, Docker, Git, GitHub, Vercel, Streamlit, Jupyter.`,
+      content: `Keahlian teknis utama Sultan Abdul Fatah:\n- AI, ML & Data Science: ${profileData.skills.ai_data.join(", ")}.\n- Pemrograman & Basis Data: ${profileData.skills.languages_db.join(", ")}.\n- Framework & Alat: ${profileData.skills.frameworks_tools.join(", ")}.\n- Bidang utama: ${profileData.skills.core.join(", ")}.\n- Bahasa: Indonesia (penutur asli), Inggris (CEFR B2, sertifikasi TBI 88%).`,
       metadata: { slug: "skills", links: ["/about", "/projects"] },
     },
     {
@@ -107,15 +107,15 @@ async function seed() {
       metadata: { slug: "education", links: ["/about", "/experience"] },
     },
     {
-      title: "Pengalaman Kerja - Software Engineer Intern di Studio Yoga meMULAi",
+      title: "Pengalaman Kerja - AI Engineer Magang di Studio Yoga meMULAi",
       category: "experience",
-      content: `Pengalaman kerja Sultan Abdul Fatah sebagai Software Engineer Intern di Studio Yoga meMULAi (Feb 2026 - May 2026, Remote/Jakarta):\n- Membangun pipeline Retrieval-Augmented Generation (RAG) menggunakan Supabase dengan ekstensi pgvector, mengintegrasikan vector similarity search dan full-text search untuk knowledge base.\n- Merancang dan mengelola Content Management System (CMS) internal untuk data Q&A berbasis embedding.\n- Mengembangkan backend service berbasis Node.js (Baileys) untuk pemrosesan pesan WhatsApp secara real-time ke chatbot AI beserta eskalasi staf admin.\n- Mengintegrasikan Large Language Model (LLM) Anthropic Claude menggunakan prompt engineering terstruktur.\n- Berkolaborasi mengembangkan arsitektur sistem end-to-end dengan ekosistem Next.js dan Vercel.`,
+      content: `Pengalaman kerja Sultan Abdul Fatah sebagai AI Engineer magang di Studio Yoga meMULAi (Feb 2026 - Mei 2026, Jakarta):\n- Membangun pipeline Retrieval-Augmented Generation (RAG) menggunakan Supabase dengan ekstensi pgvector, mengintegrasikan vector similarity search dan full-text search untuk knowledge base.\n- Merancang dan mengelola Content Management System (CMS) internal untuk data Q&A berbasis embedding.\n- Mengembangkan backend service berbasis Node.js (Baileys) untuk pemrosesan pesan WhatsApp secara real-time ke chatbot AI beserta eskalasi staf admin.\n- Mengintegrasikan Large Language Model (LLM) Anthropic Claude menggunakan prompt engineering terstruktur.\n- Berkolaborasi mengembangkan arsitektur sistem end-to-end dengan ekosistem Next.js dan Vercel.`,
       metadata: { slug: "studio-yoga-memulai", links: ["/experience"] },
     },
     {
       title: "Pelatihan & Penghargaan - Coding Camp by DBS Foundation x Dicoding Indonesia",
       category: "experience",
-      content: `Sultan Abdul Fatah terpilih sebagai Data Science Awardee & Capstone Data Scientist di Coding Camp by DBS Foundation x Dicoding Indonesia (Feb 2026 - Jul 2026):\n- Menyelesaikan kurikulum intensif Data Science dan meraih sertifikasi kompetensi teknis resmi.\n- Berkolaborasi dalam tim merancang sistem rekomendasi berbasis AI context-aware secara end-to-end dari data wrangling hingga pemodelan Machine Learning.\n- Meraih Skor Akhir 92 dan skor Peer Review sempurna 100/100 atas kontribusi teknis dan kepemimpinan tim.`,
+      content: `Sultan Abdul Fatah terpilih sebagai Data Science Awardee & Capstone Data Scientist di Coding Camp by DBS Foundation x Dicoding Indonesia (Jul 2026):\n- Lulus sebagai Data Scientist dari program pelatihan nasional yang selektif, diterima dalam 4% terbaik dari 70.000 pendaftar.\n- Menyelesaikan lebih dari 900 jam kurikulum yang mencakup Python untuk Data Science, pemrosesan data, dan pemodelan Machine Learning dengan nilai rata-rata di atas 90/100.\n- Menyelesaikan proyek capstone analitik end-to-end DeepWell serta kursus English for Business Communication dari The British Institute dengan skor 88% (CEFR B2).`,
       metadata: { slug: "dbs-dicoding", links: ["/experience"] },
     },
     {
