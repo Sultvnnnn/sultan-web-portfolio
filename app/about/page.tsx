@@ -88,13 +88,6 @@ export default function AboutPage() {
                 </a>
               ))}
             </nav>
-            <div className={`mt-8 pt-4 border-t ${hairline}`}>
-              <p className={`text-[11px] leading-[1.6] ${muted}`}>
-                {profileData.location}
-                <br />
-                {profileData.status}
-              </p>
-            </div>
           </div>
         </aside>
 
@@ -118,19 +111,8 @@ export default function AboutPage() {
               <p className={`mt-2 text-[13px] font-mono ${muted}`}>
                 AI Engineer &amp; Data · {profileData.location}
               </p>
-              <p className="mt-2 flex items-center gap-2 text-[12px]">
-                <span className="inline-block w-[6px] h-[6px] rounded-full bg-[#22c55e]" />
-                <span className={secondary}>{profileData.status}</span>
-              </p>
             </div>
           </header>
-
-          <div className={`mt-6 flex items-center justify-between border-t pt-3 ${hairline}`}>
-            <span className={`text-[10px] font-mono uppercase tracking-[0.18em] ${muted}`}>
-              Curriculum vitae, versi ringkas
-            </span>
-            <span className={`text-[10px] font-mono ${muted}`}>Diperbarui Desember 2026</span>
-          </div>
 
           {/* 01 */}
           <section id="profil" className="mt-12 scroll-mt-8">
