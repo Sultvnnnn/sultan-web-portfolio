@@ -157,11 +157,11 @@ bunx drizzle-kit push
 # 4. Seed data proyek, pengalaman, dan knowledge base
 bun run scripts/seed-knowledge.ts
 
-# 5. Jalankan dev server (http://localhost:3001)
+# 5. Jalankan dev server (http://localhost:3000)
 bun dev
 ```
 
-Dev server memakai port **3001** (lihat `package.json`).
+Dev server memakai port **3000** (lihat `package.json`).
 
 ### Environment Variables
 
@@ -179,7 +179,7 @@ Semua variabel rahasia dibaca hanya di sisi server (route handler, `lib/db`, scr
 ### Scripts
 
 ```bash
-bun dev     # next dev -p 3001
+bun dev     # next dev -p 3000
 bun run build
 bun start   # next start
 bun run lint

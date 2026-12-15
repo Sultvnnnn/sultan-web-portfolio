@@ -74,6 +74,17 @@ BetterCallSull adalah website portofolio hybrid milik Sultan Abdul Fatah. Websit
 
 ---
 
+## Git Workflow
+
+- **Setiap commit wajib lewat branch baru**, termasuk perubahan kecil, perbaikan, dokumentasi, atau fitur. Jangan pernah commit langsung ke `main` atau `staging`.
+- Format nama branch: `sultan/<kebab-case-ringkas>` yang menyatakan pekerjaannya, contoh `sultan/port-dev-3000`, `sultan/fix-chat-streaming`, `sultan/feat-rag-rerank`.
+- Buat branch dari `main` terbaru (`git switch -c sultan/<nama> origin/main`), bukan dari branch kerja yang belum di-merge.
+- Satu branch satu tujuan. Bila pekerjaan berbeda, pisahkan branch dan pisahkan commit.
+- Pesan commit memakai Conventional Commits (`fix:`, `feat:`, `docs:`, `refactor:`, `chore:`), ringkas dan berbahasa Inggris.
+- Setelah pekerjaan selesai, buka Pull Request ke `main`; jangan push langsung ke `main`.
+
+---
+
 ## Commands
 
 ```bash
