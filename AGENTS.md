@@ -83,6 +83,7 @@ BetterCallSull adalah website portofolio hybrid milik Sultan Abdul Fatah. Websit
 - Satu branch satu tujuan. Bila pekerjaan berbeda, pisahkan branch dan pisahkan commit.
 - Pesan commit memakai Conventional Commits (`fix:`, `feat:`, `docs:`, `refactor:`, `chore:`), ringkas dan berbahasa Inggris.
 - Setelah pekerjaan selesai, buka Pull Request ke `main`; jangan push langsung ke `main`.
+- Setelah branch di-merge, hapus branch tersebut (lokal dan remote). Remote hanya menyimpan dua branch: `main` sebagai utama dan `staging` sebagai integrasi.
 
 ---
 
