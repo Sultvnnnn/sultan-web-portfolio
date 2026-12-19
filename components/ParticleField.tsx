@@ -303,6 +303,35 @@ function drawBraceGlyph(
 }
 
 /**
+ * Four-point sparkle glyph for mobile focus mode (no braces: portrait phones
+ * have no free space beside the full-width composer).
+ */
+function drawSparkGlyph(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  R: number,
+  strokeW: number
+) {
+  const c = R * 0.16; // control point pulled toward center → concave sides
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.beginPath();
+  ctx.moveTo(0, -R);
+  ctx.quadraticCurveTo(c, -c, R, 0);
+  ctx.quadraticCurveTo(c, c, 0, R);
+  ctx.quadraticCurveTo(-c, c, -R, 0);
+  ctx.quadraticCurveTo(-c, -c, 0, -R);
+  ctx.closePath();
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.lineWidth = strokeW;
+  ctx.strokeStyle = "#ffffff";
+  ctx.stroke();
+  ctx.restore();
+}
+
+/**
  * Samples target points for focus mode shape using an offscreen canvas glyph.
  * Uses parametric thick-box curly braces with adaptive fill sampling for "{ }".
  */
@@ -322,20 +351,27 @@ function sampleTargetPoints(
 
   if (shapeText === "{ }") {
     const isDesktop = width >= 768;
-    const H = Math.round(height * BRACE_HEIGHT_RATIO);
-    const strokeW = Math.max(10, H * BRACE_STROKE_RATIO);
 
-    // Clearance composer box — pertahankan logika lama (48px desktop / 28px mobile)
-    const composerHalfWidth = isDesktop
-      ? Math.min((width - 48) / 2, 384)
-      : Math.min((width - 32) / 2, 160);
-    const minDaylight = isDesktop ? 48 : 28;
-    const maxGap = Math.max(70, width / 2 - 70);
-    const gap = Math.min(composerHalfWidth + minDaylight, maxGap);
+    if (isDesktop) {
+      const H = Math.round(height * BRACE_HEIGHT_RATIO);
+      const strokeW = Math.max(10, H * BRACE_STROKE_RATIO);
 
-    const centerY = height / 2;
-    drawBraceGlyph(offCtx, width / 2 - gap, centerY, H, false, strokeW); // "{"
-    drawBraceGlyph(offCtx, width / 2 + gap, centerY, H, true, strokeW);  // "}"
+      // Clearance composer box — keep braces outside the centered composer.
+      const composerHalfWidth = Math.min((width - 48) / 2, 384);
+      const minDaylight = 48;
+      const maxGap = Math.max(70, width / 2 - 70);
+      const gap = Math.min(composerHalfWidth + minDaylight, maxGap);
+
+      const centerY = height / 2;
+      drawBraceGlyph(offCtx, width / 2 - gap, centerY, H, false, strokeW); // "{"
+      drawBraceGlyph(offCtx, width / 2 + gap, centerY, H, true, strokeW);  // "}"
+    } else {
+      // Mobile: composer spans nearly full width, so braces are hidden behind it.
+      // Use a large centered sparkle as a background behind the greeting/composer.
+      const R = Math.max(1, Math.min(width * 0.36, height * 0.22));
+      const strokeW = Math.max(6, R * 0.18);
+      drawSparkGlyph(offCtx, width / 2, height * 0.44, R, strokeW);
+    }
 
     const data = offCtx.getImageData(0, 0, width, height).data;
 
@@ -345,8 +381,10 @@ function sampleTargetPoints(
       for (let x = 0; x < width; x += SAMPLE_STEP_PX)
         if (data[(y * width + x) * 4 + 3] > FILL_ALPHA_THRESHOLD) sampled++;
     const glyphArea = sampled * SAMPLE_STEP_PX * SAMPLE_STEP_PX;
+    // Mobile sparkle uses a denser grid so the smaller glyph stays legible.
+    const minSpacing = isDesktop ? SAMPLE_SPACING_MIN_PX : 3;
     let spacing = Math.sqrt(glyphArea / Math.max(1, targetCount));
-    spacing = Math.max(SAMPLE_SPACING_MIN_PX, Math.min(SAMPLE_SPACING_MAX_PX, spacing));
+    spacing = Math.max(minSpacing, Math.min(SAMPLE_SPACING_MAX_PX, spacing));
 
     // (2) FILL SAMPLING: satu titik acak per sel grid yang memuat piksel glyph
     const cellMap = new Map<number, { x: number; y: number }>();
@@ -948,7 +986,9 @@ export default function ParticleField({
 
             // Round-robin target with left/right bracket alternation and uniform height stride
             const isLeft = targetStep % 2 === 0;
-            const sideStep = (Math.floor(targetStep / 2) * 37) % halfCount;
+            // Target arrays are already shuffled per side; walk them sequentially so
+            // every target is visited regardless of halfCount's factors.
+            const sideStep = Math.floor(targetStep / 2) % halfCount;
             const targetIdx = isLeft ? sideStep : halfCount + sideStep;
             targetStep++;
 
@@ -1023,7 +1063,7 @@ export default function ParticleField({
               drifters.pop();
 
               const isLeft = targetStep % 2 === 0;
-              const sideStep = (Math.floor(targetStep / 2) * 37) % halfCount;
+              const sideStep = Math.floor(targetStep / 2) % halfCount;
               const targetIdx = isLeft ? sideStep : halfCount + sideStep;
               targetStep++;
 
