@@ -82,7 +82,12 @@ function ChatConciergeContent({ initialQuery = "" }: ChatConciergeContentProps) 
           {/* Footer disclaimer */}
           <footer className="w-full text-center pt-2 pb-1 md:py-2">
             <p className="font-mono text-[11px] md:text-[13px] text-[var(--color-text-muted,#8c8c95)]">
-              Jocasta is an AI representative grounded strictly in Sultan&apos;s verified portfolio and experience.
+              <span className="md:hidden">
+                Grounded in Sultan&apos;s verified portfolio.
+              </span>
+              <span className="hidden md:inline">
+                Jocasta is an AI representative grounded strictly in Sultan&apos;s verified portfolio and experience.
+              </span>
             </p>
           </footer>
         </div>

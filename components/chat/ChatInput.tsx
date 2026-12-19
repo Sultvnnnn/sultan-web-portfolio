@@ -82,7 +82,7 @@ export default function ChatInput({
         onBlur={handleBlur}
         onChange={handleInput}
         onKeyDown={handleKeyDown}
-        placeholder="Ask Jo about system architecture, recent builds, or work philosophy..."
+        placeholder="Ask Jo anything about Sultan..."
         disabled={isLoading}
         className="flex-1 bg-transparent border-none outline-none resize-none p-0 text-sm md:text-[15px] leading-relaxed text-[var(--color-text-primary,#0d0d0d)] dark:text-[var(--color-text-primary,#f4f4f5)] placeholder:text-[var(--color-text-muted,#8c8c95)] min-h-[24px] max-h-[200px]"
       />

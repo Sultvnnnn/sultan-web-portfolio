@@ -366,11 +366,18 @@ function sampleTargetPoints(
       drawBraceGlyph(offCtx, width / 2 - gap, centerY, H, false, strokeW); // "{"
       drawBraceGlyph(offCtx, width / 2 + gap, centerY, H, true, strokeW);  // "}"
     } else {
-      // Mobile: composer spans nearly full width, so braces are hidden behind it.
-      // Use a large centered sparkle as a background behind the greeting/composer.
-      const R = Math.max(1, Math.min(width * 0.36, height * 0.22));
+      // Mobile: base the sparkle on width (not height) so opening the keyboard
+      // does not shrink/jump the shape while the user is typing.
+      const isWide = width > height * 1.15;
+      const R = Math.max(
+        1,
+        isWide ? Math.min(width * 0.30, height * 0.28) : width * 0.30
+      );
       const strokeW = Math.max(6, R * 0.18);
-      drawSparkGlyph(offCtx, width / 2, height * 0.44, R, strokeW);
+      const centerY = isWide
+        ? height * 0.44
+        : Math.min(width * 0.44, height / 2);
+      drawSparkGlyph(offCtx, width / 2, centerY, R, strokeW);
     }
 
     const data = offCtx.getImageData(0, 0, width, height).data;
@@ -817,14 +824,19 @@ export default function ParticleField({
         // ONE SINGLE POOL: All particles are born as ambient background drifters
         particles = createParticles(width, height, totalCount);
       } else {
-        const scaleX = width / oldWidth;
-        const scaleY = height / oldHeight;
+        const widthChanged = Math.abs(width - oldWidth) > 1;
+        const scaleX = widthChanged ? width / oldWidth : 1;
+        const scaleY = widthChanged ? height / oldHeight : 1;
 
         for (const p of particles) {
           p.baseX = Math.min(width, Math.max(0, p.baseX * scaleX));
-          p.baseY = Math.min(height, Math.max(0, p.baseY * scaleY));
           p.currentX = Math.min(width, Math.max(0, p.currentX * scaleX));
-          p.currentY = Math.min(height, Math.max(0, p.currentY * scaleY));
+          // Height-only changes come from mobile browser bars / the keyboard.
+          // Keep particles in place instead of squashing them into the top area.
+          if (widthChanged) {
+            p.baseY = Math.min(height, Math.max(0, p.baseY * scaleY));
+            p.currentY = Math.min(height, Math.max(0, p.currentY * scaleY));
+          }
           if (p.targetIndex >= 0 && targets[p.targetIndex]) {
             p.targetX = targets[p.targetIndex].x;
             p.targetY = targets[p.targetIndex].y;
@@ -842,8 +854,9 @@ export default function ParticleField({
     };
     measureAndInit();
 
-    let resizeTimeoutId: ReturnType<typeof setTimeout> | null = null;
-    const DEBOUNCE_RESIZE_MS = 140;
+    // Resize is applied inside the RAF loop before drawing so the canvas backing
+    // store always matches its CSS box (no stretched frame while the keyboard opens).
+    let pendingResize: { width: number; height: number } | null = null;
 
     const resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
@@ -853,25 +866,15 @@ export default function ParticleField({
             Math.abs(width - currentWidth) > 8 ||
             Math.abs(height - currentHeight) > 8
           ) {
-            const targetW = Math.floor(width);
-            const targetH = Math.floor(height);
-            if (resizeTimeoutId) clearTimeout(resizeTimeoutId);
-            resizeTimeoutId = setTimeout(() => {
-              setupCanvas(targetW, targetH);
-            }, DEBOUNCE_RESIZE_MS);
+            pendingResize = {
+              width: Math.floor(width),
+              height: Math.floor(height),
+            };
           }
         }
       }
     });
     resizeObserver.observe(container);
-
-    const handleWindowResize = () => {
-      if (resizeTimeoutId) clearTimeout(resizeTimeoutId);
-      resizeTimeoutId = setTimeout(() => {
-        measureAndInit();
-      }, DEBOUNCE_RESIZE_MS);
-    };
-    window.addEventListener("resize", handleWindowResize);
 
     // ========================================================================
     // MAIN RAF RENDER LOOP (Butter-smooth 60/120/144 FPS Delta-Time Normalized)
@@ -929,6 +932,17 @@ export default function ParticleField({
       if (document.documentElement.hasAttribute("data-theme-transition")) {
         animationFrameId = requestAnimationFrame(render);
         return;
+      }
+
+      if (pendingResize) {
+        const next = pendingResize;
+        pendingResize = null;
+        if (
+          Math.abs(next.width - currentWidth) > 8 ||
+          Math.abs(next.height - currentHeight) > 8
+        ) {
+          setupCanvas(next.width, next.height);
+        }
       }
 
       // Normalized delta time: 1.0 at standard 60 FPS (16.667ms).
@@ -1853,10 +1867,8 @@ export default function ParticleField({
     window.addEventListener("pointerdown", handlePointerDown);
 
     return () => {
-      if (resizeTimeoutId) clearTimeout(resizeTimeoutId);
       if (animationFrameId) cancelAnimationFrame(animationFrameId);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
-      window.removeEventListener("resize", handleWindowResize);
       window.removeEventListener("pointerdown", handlePointerDown);
       themeObserver.disconnect();
       resizeObserver.disconnect();
