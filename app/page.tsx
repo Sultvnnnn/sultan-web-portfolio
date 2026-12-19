@@ -57,18 +57,20 @@ function ChatConciergeContent({ initialQuery = "" }: ChatConciergeContentProps) 
         <ParticleField isFormed={isComposerActive} />
         <AsciiBackground active={thinking} />
 
-        <div className="relative z-10 flex-1 flex flex-col justify-between h-full min-h-full px-4 py-6 w-full">
-          {/* Top spacer to balance vertical centering */}
-          <div className="hidden md:block" />
+        <div className="relative z-10 flex-1 flex flex-col justify-between h-full min-h-full px-4 pt-4 pb-3 md:py-6 w-full">
+          {/* Mobile: greeting centered above bottom composer; desktop: greeting + composer centered together */}
+          <div className="w-full max-w-[768px] mx-auto flex-1 flex flex-col md:my-auto md:flex-none">
+            <div className="flex-1 flex items-center justify-center md:block md:flex-none">
+              {/* Greeting: short single line on mobile, full line on desktop */}
+              <h1 className="text-[24px] font-semibold font-sans tracking-normal text-zinc-900 dark:font-[family-name:var(--font-orbitron)] dark:tracking-wide dark:text-zinc-100 text-center mb-0 md:mb-4">
+                <span className="md:hidden">Hi, I&apos;m Jocasta.</span>
+                <span className="hidden md:inline">
+                  Hi, I&apos;m Jocasta. Feel free to ask anything about Sultan.
+                </span>
+              </h1>
+            </div>
 
-          {/* Center Block */}
-          <div className="w-full max-w-[768px] mx-auto flex flex-col items-center my-auto">
-            {/* Greeting: SATU baris saja, 24px/600, --color-text-primary */}
-            <h1 className="text-[24px] font-semibold font-sans tracking-normal text-zinc-900 dark:font-[family-name:var(--font-orbitron)] dark:tracking-wide dark:text-zinc-100 text-center mb-4">
-              Hi, I&apos;m Jocasta. Feel free to ask anything about Sultan.
-            </h1>
-
-            {/* Composer: 16px di bawah greeting */}
+            {/* Composer: bottom-docked on mobile (Gemini-style), centered below greeting on desktop */}
             <ChatInput
               onSendMessage={handleSendMessage}
               isLoading={isLoading}
@@ -77,9 +79,9 @@ function ChatConciergeContent({ initialQuery = "" }: ChatConciergeContentProps) 
             />
           </div>
 
-          {/* Footer disclaimer: SATU baris mono 13px --color-text-muted di dasar viewport */}
-          <footer className="w-full text-center py-2">
-            <p className="font-mono text-[13px] text-[var(--color-text-muted,#8c8c95)]">
+          {/* Footer disclaimer */}
+          <footer className="w-full text-center pt-2 pb-1 md:py-2">
+            <p className="font-mono text-[11px] md:text-[13px] text-[var(--color-text-muted,#8c8c95)]">
               Jocasta is an AI representative grounded strictly in Sultan&apos;s verified portfolio and experience.
             </p>
           </footer>
