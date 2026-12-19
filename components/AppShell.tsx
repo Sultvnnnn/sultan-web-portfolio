@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PanelLeftOpen } from "lucide-react";
@@ -22,7 +22,7 @@ const MainContentArea = React.memo(function MainContentArea({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex-1 h-full w-full overflow-y-auto relative flex flex-col">
+    <div className="flex-1 min-h-0 w-full overflow-y-auto relative flex flex-col">
       {children}
     </div>
   );
@@ -32,6 +32,23 @@ export default function AppShell({ children }: AppShellProps) {
   const pathname = usePathname();
   const [isDesktopOpen, setIsDesktopOpen] = useState(true);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+
+  // Track the real visible viewport (mobile browser bars + virtual keyboard)
+  // so the bottom-docked composer is never hidden behind browser chrome.
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    const syncHeight = () => {
+      const height = viewport?.height ?? window.innerHeight;
+      document.documentElement.style.setProperty("--app-height", `${height}px`);
+    };
+    syncHeight();
+    viewport?.addEventListener("resize", syncHeight);
+    window.addEventListener("resize", syncHeight);
+    return () => {
+      viewport?.removeEventListener("resize", syncHeight);
+      window.removeEventListener("resize", syncHeight);
+    };
+  }, []);
 
   const toggleDesktop = () => {
     setIsDesktopOpen((prev) => !prev);
@@ -61,7 +78,7 @@ export default function AppShell({ children }: AppShellProps) {
         />
 
         {/* Panel Main: bg canvas, radius 12px, border hairline, overflow-y auto */}
-        <main className="flex-1 h-full min-h-0 overflow-hidden rounded-[12px] bg-[var(--color-canvas,#ffffff)] dark:bg-[var(--color-canvas,#09090b)] border border-[var(--color-border-hairline,rgba(0,0,0,0.08))] dark:border-[var(--color-border-hairline,rgba(255,255,255,0.09))] relative flex flex-col">
+        <main className="flex-1 min-h-0 overflow-hidden rounded-[12px] bg-[var(--color-canvas,#ffffff)] dark:bg-[var(--color-canvas,#09090b)] border border-[var(--color-border-hairline,rgba(0,0,0,0.08))] dark:border-[var(--color-border-hairline,rgba(255,255,255,0.09))] relative flex flex-col">
           {/* Collapsed mini icon-rail when sidebar is closed on desktop (GPU CSS transition, zero re-render, zero AnimatePresence) */}
           <div
             className={cn(
