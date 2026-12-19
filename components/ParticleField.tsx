@@ -366,17 +366,18 @@ function sampleTargetPoints(
       drawBraceGlyph(offCtx, width / 2 - gap, centerY, H, false, strokeW); // "{"
       drawBraceGlyph(offCtx, width / 2 + gap, centerY, H, true, strokeW);  // "}"
     } else {
-      // Mobile: base the sparkle on width (not height) so opening the keyboard
-      // does not shrink/jump the shape while the user is typing.
-      const isWide = width > height * 1.15;
+      // Mobile portrait: base geometry only on width so opening the keyboard
+      // (which shrinks viewport height a lot) never moves or shrinks the sparkle.
+      // Landscape phones are wide enough that height is the limiting dimension.
+      const isLandscapePhone = width >= 520 && width > height;
       const R = Math.max(
         1,
-        isWide ? Math.min(width * 0.30, height * 0.28) : width * 0.30
+        isLandscapePhone
+          ? Math.min(width * 0.30, height * 0.28)
+          : width * 0.30
       );
       const strokeW = Math.max(6, R * 0.18);
-      const centerY = isWide
-        ? height * 0.44
-        : Math.min(width * 0.44, height / 2);
+      const centerY = isLandscapePhone ? height * 0.44 : width * 0.44;
       drawSparkGlyph(offCtx, width / 2, centerY, R, strokeW);
     }
 
